@@ -45,6 +45,26 @@ td.c button{padding:6px 10px;font-size:13px}
 .empty{color:var(--muted);padding:26px 4px;text-align:center}
 .hint{color:var(--dim);font-size:14px;margin-top:14px}
 [hidden]{display:none!important}
+h2{font:800 17px/1.2 Unbounded,sans-serif;margin-bottom:4px}
+.h2sub{color:var(--muted);font-size:14px}
+.live{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--mint);margin-right:8px;box-shadow:0 0 10px var(--mint);animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.35}}
+.stat .n.mint{color:var(--mint)}.stat .n.pink{color:var(--pink)}.stat .n.cyan{color:var(--cyan)}.stat .n.gold{color:var(--gold)}
+.chart{display:flex;align-items:flex-end;gap:4px;height:150px;margin-top:16px;padding-top:8px}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:2px;min-width:0;height:100%;position:relative}
+.bar{border-radius:5px 5px 2px 2px;min-height:2px}
+.bar.t{background:linear-gradient(var(--violet),#5b3bd6)}.bar.g{background:linear-gradient(var(--mint),#1aa587)}
+.col .d{font-size:10px;color:var(--dim);text-align:center;margin-top:4px;white-space:nowrap;overflow:hidden}
+.legend{display:flex;gap:16px;color:var(--muted);font-size:13px;margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+@media (max-width:640px){.two{grid-template-columns:1fr}}
+.list{margin-top:8px}
+.li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.li:last-child{border-bottom:0}
+.li b{font-family:Unbounded,sans-serif}
+.meter{height:8px;border-radius:99px;background:#0f0a29;overflow:hidden;margin-top:6px}
+.meter span{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--pink))}
 @media (max-width:640px){td.m{width:auto}.hide-sm{display:none}}
 </style>
 </head>
@@ -68,20 +88,67 @@ td.c button{padding:6px 10px;font-size:13px}
       <div class="row" style="justify-content:space-between">
         <div class="row">
           <select id="days" aria-label="Okres">
+            <option value="1">Ostatnie 24 h</option>
             <option value="7">Ostatnie 7 dni</option>
             <option value="30" selected>Ostatnie 30 dni</option>
             <option value="90">Ostatnie 90 dni</option>
             <option value="3650">Od początku</option>
           </select>
-          <select id="mode" aria-label="Tryb"><option value="">Wszystkie tryby</option></select>
           <button id="refresh" type="button">Odśwież</button>
         </div>
         <button id="logout" class="ghost" type="button">Wyloguj</button>
       </div>
+      <p class="hint" id="updated"></p>
+    </div>
+
+    <div class="box">
+      <h2><span class="live"></span>Teraz</h2>
+      <p class="h2sub">Stoły Ekipy, które jeszcze trwają (do 12 h od założenia)</p>
+      <div class="stats">
+        <div class="stat"><div class="n mint" id="lTables">0</div><div class="l">otwartych stołów</div></div>
+        <div class="stat"><div class="n mint" id="lPlaying">0</div><div class="l">partii w trakcie</div></div>
+        <div class="stat"><div class="n mint" id="lPlayers">0</div><div class="l">graczy przy stołach</div></div>
+      </div>
+    </div>
+
+    <div class="box">
+      <h2>Ekipa w okresie</h2>
+      <p class="h2sub">Stoły, partie i pieniądze</p>
+      <div class="stats">
+        <div class="stat"><div class="n" id="pTables">0</div><div class="l">nowych stołów <span id="pTablesSplit"></span></div></div>
+        <div class="stat"><div class="n" id="pHosts">0</div><div class="l">różnych gospodarzy</div></div>
+        <div class="stat"><div class="n cyan" id="pGames">0</div><div class="l">rozegranych partii</div></div>
+        <div class="stat"><div class="n cyan" id="pAvg">0</div><div class="l">średnio graczy / partię</div></div>
+        <div class="stat"><div class="n cyan" id="pRounds">0</div><div class="l">średnio rund / partię</div></div>
+        <div class="stat"><div class="n pink" id="pAdult">0%</div><div class="l">partii w trybie 18+</div></div>
+        <div class="stat"><div class="n gold" id="pPaid">0</div><div class="l">kupionych stołów (4,99 zł)</div></div>
+        <div class="stat"><div class="n gold" id="pPurch">0</div><div class="l">zakupów w aplikacji</div></div>
+        <div class="stat"><div class="n" id="pPhones">0</div><div class="l">telefonów w statystykach</div></div>
+      </div>
+      <div class="chart" id="chart"></div>
+      <div class="legend"><span><i style="background:var(--violet)"></i>nowe stoły</span><span><i style="background:var(--mint)"></i>partie</span></div>
+      <div class="two">
+        <div class="stat">
+          <div class="l" style="font-weight:700;color:#fff">Wielkość ekip</div>
+          <div class="list" id="sizes"></div>
+        </div>
+        <div class="stat">
+          <div class="l" style="font-weight:700;color:#fff">Lejek: goście → gospodarze</div>
+          <div class="list" id="funnel"></div>
+        </div>
+      </div>
+      <p class="hint">Statystyki partii i stołów zbieramy od tej wersji serwera. Zakupy liczy aplikacja po potwierdzeniu przez sklep; dokładne kwoty są w App Store Connect i RevenueCat.</p>
+    </div>
+
+    <div class="box">
+      <h2>Słabe karty 👎</h2>
+      <div class="row" style="margin-top:10px">
+        <select id="mode" aria-label="Tryb"><option value="">Wszystkie tryby</option></select>
+      </div>
       <div class="stats">
         <div class="stat"><div class="n" id="sVotes">0</div><div class="l">oznaczeń 👎</div></div>
         <div class="stat"><div class="n" id="sCards">0</div><div class="l">różnych kart</div></div>
-        <div class="stat"><div class="n" id="sTop">0</div><div class="l">karty z 3+ 👎 (do poprawy)</div></div>
+        <div class="stat"><div class="n pink" id="sTop">0</div><div class="l">karty z 3+ 👎 (do poprawy)</div></div>
       </div>
       <table>
         <thead><tr><th>👎</th><th>Tryb</th><th>Karta</th><th class="hide-sm"></th></tr></thead>
@@ -140,7 +207,69 @@ td.c button{padding:6px 10px;font-size:13px}
     $('err').textContent = msg || '';
   }
 
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+  const line = (label, value, share) => {
+    const d = el('div', 'li');
+    const l = el('span', '', label);
+    const v = el('b', '', String(value));
+    d.append(l, v);
+    if (share !== undefined) {
+      const wrap = el('div');
+      wrap.style.flex = '1';
+      const m = el('div', 'meter'); const sp = el('span'); sp.style.width = Math.round(share * 100) + '%'; m.append(sp);
+      wrap.append(l, m); d.replaceChildren(wrap, v);
+    }
+    return d;
+  };
+  function renderStats() {
+    const L = data.live || {}, P = data.period || {}, F = data.funnel || {};
+    $('lTables').textContent = L.tables ?? 0;
+    $('lPlaying').textContent = L.playing ?? 0;
+    $('lPlayers').textContent = L.players ?? 0;
+    $('pTables').textContent = P.tables ?? 0;
+    $('pTablesSplit').textContent = P.tables ? `(${P.freeTables} darm. · ${P.tables - P.freeTables} pełnych)` : '';
+    $('pHosts').textContent = P.hosts ?? 0;
+    $('pGames').textContent = P.games ?? 0;
+    $('pAvg').textContent = P.avgPlayers ?? 0;
+    $('pRounds').textContent = P.avgRounds ?? 0;
+    $('pAdult').textContent = P.games ? Math.round((P.adultGames / P.games) * 100) + '%' : '0%';
+    $('pPaid').textContent = P.paidTables ?? 0;
+    const pur = P.purchases || {};
+    $('pPurch').textContent = Object.values(pur).reduce((a, b) => a + b, 0);
+    $('pPurch').parentElement.title = Object.entries(pur).map(([k, v]) => `${k === 'pass7' ? 'Pełna gra' : k === 'table' ? 'Jeden stół' : k}: ${v}`).join(', ');
+    $('pPhones').textContent = P.phones ?? 0;
+
+    const days = data.daily || [];
+    const max = Math.max(1, ...days.map((d) => Math.max(d.tables, d.games)));
+    $('chart').replaceChildren(...days.map((d, i) => {
+      const c = el('div', 'col');
+      c.title = `${d.day}: ${d.tables} stołów, ${d.games} partii, ${d.purchases} zakupów`;
+      const pair = el('div'); pair.style.cssText = 'display:flex;gap:2px;align-items:flex-end;flex:1';
+      const t = el('div', 'bar t'); t.style.cssText = `flex:1;height:${(d.tables / max) * 100}%`;
+      const g = el('div', 'bar g'); g.style.cssText = `flex:1;height:${(d.games / max) * 100}%`;
+      pair.append(t, g);
+      const lbl = el('div', 'd', days.length <= 10 || i % Math.ceil(days.length / 8) === 0 ? d.day.slice(5).replace('-', '.') : '');
+      c.append(pair, lbl);
+      return c;
+    }));
+
+    const sizes = P.sizes || {};
+    const keys = Object.keys(sizes).sort((a, b) => parseInt(a) - parseInt(b));
+    const total = keys.reduce((s, k) => s + sizes[k], 0);
+    $('sizes').replaceChildren(...(keys.length ? keys.map((k) => line(`${k} osób`, sizes[k], sizes[k] / total)) : [el('div', 'h2sub', 'Brak partii w tym okresie.')]));
+
+    const seen = F.ctaSeen || 0;
+    $('funnel').replaceChildren(
+      line('Goście po 1. partii', F.guestsFinished || 0),
+      line('Zobaczyli „Załóż swój stół”', seen),
+      line('Kliknęli', `${F.ctaClick || 0}${seen ? ` (${Math.round(((F.ctaClick || 0) / seen) * 100)}%)` : ''}`),
+      line('Założyli stół (wszyscy)', P.tables ?? 0),
+    );
+    $('updated').textContent = 'Zaktualizowano: ' + new Date().toLocaleTimeString('pl-PL');
+  }
+
   function render() {
+    renderStats();
     const modeSel = $('mode');
     const cur = modeSel.value;
     const modes = [...new Set(data.cards.map((c) => c.mode))].sort();
