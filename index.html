@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bez hamulców — gra imprezowa, która sama prowadzi wieczór</title>
-<meta name="description" content="Pytania, wyzwania, Impostor, Blef i tryb Ekipa, w którym każdy gra na swoim telefonie. Gra imprezowa na iPhone i Androida.">
+<meta name="description" content="Ponad 13 000 kart w jednej grze imprezowej. Pytania, wyzwania, kary i hasła. Grajcie na jednym telefonie lub w trybie Ekipa na iPhonie i Androidzie.">
 <meta name="theme-color" content="#0D0724">
 <link rel="icon" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/Unbounded_800ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Bez hamulców — gra imprezowa, która sama prowadzi wieczór">
-<meta property="og:description" content="Pytania, wyzwania, Impostor, Blef i tryb Ekipa, w którym każdy gra na swoim telefonie. Gra imprezowa na iPhone i Androida.">
+<meta property="og:description" content="Ponad 13 000 kart w jednej grze imprezowej. Pytania, wyzwania, kary i hasła. Grajcie na jednym telefonie lub w trybie Ekipa na iPhonie i Androidzie.">
 <meta property="og:image" content="https://bez-hamulcow.pl/og.jpg">
 <meta property="og:url" content="https://bez-hamulcow.pl/">
 <meta property="og:locale" content="pl_PL">
@@ -104,7 +104,7 @@ img{max-width:100%}
 /* liczby */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:40px 0 10px}
 .stat{padding:22px;border-radius:24px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
-.stat b{display:block;font-family:Unbounded;font-weight:800;font-size:clamp(26px,3vw,38px);line-height:1.1}
+@media(max-width:450px){.stat.d1 b{font-size:clamp(19px,6vw,26px)}}.stat b{display:block;white-space:nowrap;font-family:Unbounded;font-weight:800;font-size:clamp(26px,3vw,38px);line-height:1.1}
 .stat span{color:var(--muted);font-size:15px}
 
 /* pasek z kartami z gry */
@@ -257,7 +257,7 @@ footer a{color:var(--muted)}
 </div>
 <div class="wrap"><div class="stats">
   <div class="stat rv"><b class="hl">13</b><span>trybów na jeden telefon</span></div>
-  <div class="stat rv d1"><b class="hl">9000+</b><span>pytań, wyzwań i kar</span></div>
+  <div class="stat rv d1"><b class="hl">13&thinsp;000+</b><span>kart we wszystkich trybach</span></div>
   <div class="stat rv d2"><b class="hl">3–16</b><span>osób w trybie Ekipa</span></div>
   <div class="stat rv d3"><b class="hl">3</b><span>poziomy ostrości</span></div>
 </div></div></section>
