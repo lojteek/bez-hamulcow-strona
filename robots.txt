@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /dolacz/
+
+Sitemap: https://bez-hamulcow.pl/sitemap.xml

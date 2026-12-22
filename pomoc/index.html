@@ -13,7 +13,10 @@
 <meta property="og:title" content="Pomoc i kontakt — Bez hamulców">
 <meta property="og:description" content="Pomoc w grze Bez hamulców: dołączanie do stołu, zakupy, zgłoszenia i kontakt.">
 <meta property="og:image" content="https://bez-hamulcow.pl/og.jpg">
-<meta property="og:url" content="https://bez-hamulcow.pl/">
+<meta property="og:url" content="https://bez-hamulcow.pl/pomoc/">
+<link rel="canonical" href="https://bez-hamulcow.pl/pomoc/">
+
+
 <meta property="og:locale" content="pl_PL">
 <meta name="twitter:card" content="summary_large_image">
 <style>
@@ -34,6 +37,7 @@
 :root{color-scheme:dark;--pink:#FF3BC8;--violet:#8B5CFF;--cyan:#4CC9FF;--gold:#FFD166;--mint:#2EF2C2;--muted:#B4AAD6;--dim:#6F6694;--bg:#0D0724}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
+html{overflow-x:clip}
 body{background:var(--bg);color:#fff;font:500 17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
 img{max-width:100%}
@@ -144,6 +148,10 @@ section{padding:90px 0}
 .list li b{font-size:24px;line-height:1}
 .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
 .lvl{padding:30px;border-radius:28px;border:1px solid}
+.faq{display:grid;gap:12px;margin-top:34px;max-width:820px}
+.faq details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:18px 22px}
+.faq summary{cursor:pointer;font-weight:700;font-size:17px;list-style-position:outside}
+.faq p{color:var(--dim);margin-top:10px;line-height:1.55}
 .lvl .e{font-size:44px}
 .lvl h3{font-family:Unbounded;font-size:22px;margin:12px 0 6px}
 .lvl p{color:var(--muted)}
