@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://qevbqycddunkezlwypui.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' https://qevbqycddunkezlwypui.supabase.co; connect-src https://qevbqycddunkezlwypui.supabase.co; base-uri 'none'; form-action 'none'">
 <title>Panel — Bez hamulców</title>
 <meta name="theme-color" content="#0D0724">
 <link rel="icon" href="/favicon.png">
@@ -66,6 +66,15 @@ h2{font:800 17px/1.2 Unbounded,sans-serif;margin-bottom:4px}
 .meter{height:8px;border-radius:99px;background:#0f0a29;overflow:hidden;margin-top:6px}
 .meter span{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--pink))}
 @media (max-width:640px){td.m{width:auto}.hide-sm{display:none}}
+
+  .fb-list{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+  .fb{border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:14px;background:rgba(255,255,255,.03)}
+  .fb.done{opacity:.55}
+  .fb-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:#b9b2d6}
+  .fb-msg{white-space:pre-wrap;margin:10px 0;line-height:1.5;color:#fff;overflow-wrap:anywhere}
+  .fb-photos{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .fb-photos img{width:110px;height:110px;object-fit:cover;border-radius:12px;border:1px solid rgba(255,255,255,.15)}
+  .fb-actions{display:flex;gap:8px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -138,6 +147,26 @@ h2{font:800 17px/1.2 Unbounded,sans-serif;margin-bottom:4px}
         </div>
       </div>
       <p class="hint">Statystyki partii i stołów zbieramy od tej wersji serwera. Zakupy liczy aplikacja po potwierdzeniu przez sklep; dokładne kwoty są w App Store Connect i RevenueCat.</p>
+    </div>
+
+    <div class="box">
+      <h2>Zgłoszenia ze strony 📮</h2>
+      <p class="h2sub">Formularz „Zgłoś problem / podsuń pomysł” na dole bez-hamulcow.pl</p>
+      <div class="row" style="margin-top:10px">
+        <select id="fbFilter" aria-label="Filtr zgłoszeń">
+          <option value="nowe">Nowe</option>
+          <option value="">Wszystkie</option>
+          <option value="zrobione">Zrobione</option>
+        </select>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="n pink" id="fbNew">0</div><div class="l">nowych</div></div>
+        <div class="stat"><div class="n" id="fbProblems">0</div><div class="l">problemów</div></div>
+        <div class="stat"><div class="n cyan" id="fbIdeas">0</div><div class="l">pomysłów</div></div>
+      </div>
+      <div id="fbList" class="fb-list"></div>
+      <p class="empty" id="fbEmpty" hidden>Brak zgłoszeń.</p>
+      <p class="hint" id="fbHint">Zdjęcia otwierają się przez godzinę od odświeżenia panelu. Usunięcie kasuje zgłoszenie razem ze zdjęciami.</p>
     </div>
 
     <div class="box">
@@ -268,8 +297,63 @@ h2{font:800 17px/1.2 Unbounded,sans-serif;margin-bottom:4px}
     $('updated').textContent = 'Zaktualizowano: ' + new Date().toLocaleTimeString('pl-PL');
   }
 
+  function renderFeedback() {
+    const fb = data.feedback || { items: [] };
+    const items = fb.items || [];
+    $('fbNew').textContent = items.filter((x) => x.status === 'nowe').length;
+    $('fbProblems').textContent = items.filter((x) => x.kind === 'problem').length;
+    $('fbIdeas').textContent = items.filter((x) => x.kind === 'pomysl').length;
+    const f = $('fbFilter').value;
+    const list = items.filter((x) => !f || x.status === f);
+    $('fbList').replaceChildren(...list.map((x) => {
+      const card = el('div', 'fb' + (x.status === 'zrobione' ? ' done' : ''));
+      const top = el('div', 'fb-top');
+      top.append(
+        el('span', 'tag' + (x.kind === 'problem' ? ' hot' : ''), x.kind === 'problem' ? '🐞 Problem' : '💡 Pomysł'),
+        el('span', '', new Date(x.created_at).toLocaleString('pl-PL')),
+      );
+      if (x.contact) top.append(el('span', '', '✉️ ' + x.contact));
+      if (x.device) top.append(el('span', '', '📱 ' + x.device));
+      card.append(top, el('div', 'fb-msg', x.message));
+      if (x.photos && x.photos.length) {
+        const ph = el('div', 'fb-photos');
+        for (const u of x.photos) {
+          const a = el('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener';
+          const img = el('img'); img.src = u; img.alt = 'Zdjęcie ze zgłoszenia'; img.loading = 'lazy';
+          a.append(img); ph.append(a);
+        }
+        card.append(ph);
+      }
+      const act = el('div', 'fb-actions');
+      const done = el('button', 'ghost', x.status === 'zrobione' ? '↩️ Przywróć' : '✅ Zrobione');
+      done.type = 'button';
+      done.onclick = () => fbOp({ op: 'feedback-status', id: x.id, status: x.status === 'zrobione' ? 'nowe' : 'zrobione' });
+      const del = el('button', 'ghost', '🗑️ Usuń');
+      del.type = 'button';
+      del.onclick = () => { if (confirm('Usunąć zgłoszenie razem ze zdjęciami?')) fbOp({ op: 'feedback-delete', id: x.id }); };
+      act.append(done, del);
+      card.append(act);
+      return card;
+    }));
+    $('fbEmpty').hidden = list.length > 0;
+    $('fbHint').textContent = fb.error || 'Zdjęcia otwierają się przez godzinę od odświeżenia panelu. Usunięcie kasuje zgłoszenie razem ze zdjęciami.';
+  }
+  async function fbOp(extra) {
+    const key = sessionStorage.getItem('bh_admin') || '';
+    try {
+      const r = await fetch(URL_, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', apikey: ANON, Authorization: 'Bearer ' + ANON },
+        body: JSON.stringify({ action: 'admin', adminKey: key, ...extra }),
+      });
+      if (!r.ok) { alert('Nie udało się zapisać zmiany.'); return; }
+    } catch { alert('Brak połączenia.'); return; }
+    load();
+  }
+
   function render() {
     renderStats();
+    renderFeedback();
     const modeSel = $('mode');
     const cur = modeSel.value;
     const modes = [...new Set(data.cards.map((c) => c.mode))].sort();
@@ -307,6 +391,7 @@ h2{font:800 17px/1.2 Unbounded,sans-serif;margin-bottom:4px}
   $('refresh').onclick = load;
   $('days').onchange = load;
   $('mode').onchange = render;
+  $('fbFilter').onchange = render;
   $('logout').onclick = () => { sessionStorage.removeItem('bh_admin'); data = null; show(false); };
   load();
 })();

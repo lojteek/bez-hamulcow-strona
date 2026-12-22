@@ -212,6 +212,26 @@ footer a{color:var(--muted)}
   section{padding:64px 0}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+.fbk{padding:70px 0 80px;border-top:1px solid rgba(255,255,255,.07)}
+.fbk form{max-width:680px;margin:26px auto 0;display:grid;gap:14px;text-align:left}
+.fbk .kinds{display:flex;gap:10px;flex-wrap:wrap}
+.fbk .kinds label{flex:1;min-width:150px;display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.14);cursor:pointer;font-weight:700}
+.fbk .kinds input{accent-color:#FF3BC8;width:18px;height:18px}
+.fbk .kinds label:has(input:checked){border-color:#FF3BC8;background:rgba(255,59,200,.12)}
+.fbk textarea,.fbk input[type=text]{width:100%;padding:14px 16px;border-radius:16px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.16);color:#fff;font:500 16px Inter,sans-serif}
+.fbk textarea{min-height:140px;resize:vertical}
+.fbk .lbl{font-weight:700;font-size:14px;color:var(--muted);margin-bottom:-6px}
+.fbk .pics{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fbk .pic{position:relative;width:90px;height:90px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.2)}
+.fbk .pic img{width:100%;height:100%;object-fit:cover}
+.fbk .pic button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(13,7,36,.85);color:#fff;font-size:14px;cursor:pointer}
+.fbk .add{width:90px;height:90px;border-radius:14px;border:1.5px dashed rgba(255,255,255,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);font-size:12px;font-weight:700;cursor:pointer;text-align:center}
+.fbk .add b{font-size:26px;line-height:1;color:#fff}
+.fbk .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.fbk .note{font-size:13px;color:var(--dim);line-height:1.5}
+.fbk .msg{font-weight:700;min-height:22px}
+.fbk .msg.ok{color:#2EF2C2}.fbk .msg.bad{color:#FF6B7A}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="d7269cdd-73e4-4d85-9b54-56646a62f000"></script>
 </head>
@@ -254,10 +274,108 @@ footer a{color:var(--muted)}
 <h2>Jak zgłosić treść albo gracza?</h2>
 <p class="muted">Przy każdej odpowiedzi, zdjęciu i rysunku innej osoby jest przycisk „🚩 Zgłoś”. Gracza zgłosisz, dotykając jego zdjęcia na liście graczy.</p>
 <h2>Jak usunąć swoje dane?</h2>
-<p class="muted">Dane z gry na jednym telefonie znikają po odinstalowaniu aplikacji. Dane z Ekipy serwer usuwa sam po wygaśnięciu stołu. W innych sprawach napisz do nas.</p>
+<p class="muted">Dane z gry na jednym telefonie znikają po odinstalowaniu aplikacji. Dane z Ekipy serwer usuwa sam po wygaśnięciu stołu. W innych sprawach napisz przez formularz poniżej.</p>
 <h2>Kontakt</h2>
-<p class="muted">Napisz na lojtek2006@gmail.com — odpowiadamy zwykle w ciągu 2 dni roboczych.</p>
-<p style="margin-top:18px"><a class="btn" href="mailto:lojtek2006@gmail.com">Napisz do nas</a></p><p class="muted" style="margin-top:36px"><a href="/prywatnosc/">Prywatność</a> · <a href="/regulamin/">Regulamin</a> · <a href="/pomoc/">Pomoc i kontakt</a></p></main>
+<p class="muted">Najszybciej przez formularz „Zgłoś problem / podsuń pomysł” poniżej. Możesz dołączyć do 3 zrzutów ekranu. Jeśli chcesz odpowiedź, zostaw e-mail albo Instagram.</p>
+<p class="muted">Sprawy danych osobowych: lojtek2006@gmail.com.</p>
+<p style="margin-top:18px"><a class="btn" href="#zglos">Napisz do nas</a></p><p class="muted" style="margin-top:36px"><a href="/prywatnosc/">Prywatność</a> · <a href="/regulamin/">Regulamin</a> · <a href="/pomoc/">Pomoc i kontakt</a></p></main>
+
+<section class="fbk" id="zglos"><div class="wrap" style="text-align:center">
+  <h2 class="h" style="font-size:clamp(28px,4.4vw,44px)">Zgłoś problem <span class="hl">albo podsuń pomysł.</span></h2>
+  <p class="sec-p" style="margin:14px auto 0">Coś nie działa? Masz pomysł na tryb, pytanie albo karę? Napisz. Czytamy każde zgłoszenie.</p>
+  <form id="fbForm" novalidate>
+    <div class="kinds" role="radiogroup" aria-label="Rodzaj zgłoszenia">
+      <label><input type="radio" name="kind" value="problem" checked> 🐞 Coś nie działa</label>
+      <label><input type="radio" name="kind" value="pomysl"> 💡 Mam pomysł</label>
+    </div>
+    <div class="lbl">Opisz, co się stało albo jaki masz pomysł</div>
+    <textarea id="fbMsg" maxlength="3000" required placeholder="Np. w Impostorze po 3. rundzie ekran się zawiesza…"></textarea>
+    <div class="lbl">Zdjęcia lub zrzuty ekranu (opcjonalnie, do 3)</div>
+    <div class="pics" id="fbPics"><label class="add" id="fbAdd"><b>+</b>Dodaj<input type="file" id="fbFile" accept="image/*" multiple hidden></label></div>
+    <div class="lbl">Na jakim telefonie grasz? (opcjonalnie)</div>
+    <input type="text" id="fbDevice" maxlength="200" placeholder="Np. iPhone 13, Samsung A54">
+    <div class="lbl">Jak się z tobą skontaktować? (opcjonalnie)</div>
+    <input type="text" id="fbContact" maxlength="200" placeholder="E-mail albo Instagram">
+    <input type="text" name="website" id="fbHp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn" type="submit" id="fbSend">Wyślij zgłoszenie</button>
+    <div class="msg" id="fbOut" role="status" aria-live="polite"></div>
+    <p class="note">Zgłoszenie trafia tylko do twórcy gry. Nie podawaj haseł ani danych innych osób. Szczegóły w <a href="/prywatnosc/">polityce prywatności</a>.</p>
+  </form>
+</div></section>
+<script>
+(function () {
+  var URL_ = "https://qevbqycddunkezlwypui.supabase.co/functions/v1/ekipa", KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFldmJxeWNkZHVua2V6bHd5cHVpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2NDA3MDIsImV4cCI6MjExMTIxNjcwMn0.9Fk6g_qCX6O5SODBBCYnytjb68YvywtOTWS-wjuABvY";
+  var $ = function (id) { return document.getElementById(id); };
+  var photos = [];
+  function out(t, ok) { var o = $('fbOut'); o.textContent = t; o.className = 'msg ' + (ok ? 'ok' : 'bad'); }
+  function draw() {
+    var box = $('fbPics'), add = $('fbAdd');
+    box.querySelectorAll('.pic').forEach(function (n) { n.remove(); });
+    photos.forEach(function (src, i) {
+      var d = document.createElement('div'); d.className = 'pic';
+      var im = document.createElement('img'); im.src = src; im.alt = 'Załączone zdjęcie ' + (i + 1);
+      var x = document.createElement('button'); x.type = 'button'; x.textContent = '✕'; x.setAttribute('aria-label', 'Usuń zdjęcie');
+      x.onclick = function () { photos.splice(i, 1); draw(); };
+      d.append(im, x); box.insertBefore(d, add);
+    });
+    add.style.display = photos.length >= 3 ? 'none' : '';
+  }
+  // zmniejszamy zdjęcie w przeglądarce: najdłuższy bok 1600 px, JPEG
+  function shrink(file) {
+    return new Promise(function (res, rej) {
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function () {
+        var k = Math.min(1, 1600 / Math.max(img.width, img.height));
+        var c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', 0.82));
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); rej(); };
+      img.src = url;
+    });
+  }
+  $('fbFile').addEventListener('change', async function () {
+    var files = Array.prototype.slice.call(this.files || []);
+    this.value = '';
+    if (photos.length + files.length > 3) out('Możesz dodać najwyżej 3 zdjęcia.', false);
+    for (var f of files.slice(0, 3 - photos.length)) {
+      try { photos.push(await shrink(f)); } catch (e) { out('Nie udało się wczytać jednego ze zdjęć.', false); }
+    }
+    draw();
+  });
+  $('fbForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var msg = $('fbMsg').value.trim();
+    if (msg.length < 3) { out('Napisz kilka słów, co się stało.', false); $('fbMsg').focus(); return; }
+    var btn = $('fbSend'); btn.disabled = true; btn.textContent = 'Wysyłam…'; out('', true);
+    try {
+      var r = await fetch(URL_, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + KEY },
+        body: JSON.stringify({
+          action: 'feedback',
+          kind: document.querySelector('input[name=kind]:checked').value,
+          message: msg,
+          contact: $('fbContact').value.trim(),
+          device: $('fbDevice').value.trim(),
+          website: $('fbHp').value,
+          photos: photos,
+        }),
+      });
+      if (r.ok) {
+        out('Dzięki! Zgłoszenie dotarło. 🙌', true);
+        $('fbForm').reset(); photos = []; draw();
+      } else if (r.status === 429) out('Za dużo zgłoszeń z tej sieci. Spróbuj za godzinę.', false);
+      else if (r.status === 413) out('Zdjęcia są za duże. Usuń jedno i spróbuj ponownie.', false);
+      else out('Nie udało się wysłać. Spróbuj ponownie za chwilę.', false);
+    } catch (err) {
+      out('Brak połączenia z internetem. Spróbuj ponownie.', false);
+    } finally {
+      btn.disabled = false; btn.textContent = 'Wyślij zgłoszenie';
+    }
+  });
+})();
+</script>
 <footer><div class="wrap">
   <div class="wm" style="font-size:15px;color:#FFFFFF"><div class="wm-row"><span style="color:#FF3BC8">BEZ&nbsp;</span><span>HAMULC</span><svg class="wm-o" style="" viewBox="0 0 108 124" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs><linearGradient id="bhd11" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF3BC8"/><stop offset="1" stop-color="#8B5CFF"/></linearGradient></defs>
@@ -272,8 +390,10 @@ footer a{color:var(--muted)}
 <rect x="82" y="46" width="22" height="56" rx="10" fill="#FFFFFF"/><rect x="88" y="56" width="10" height="36" rx="4" fill="#0D0724" opacity="0.18"/>
 </svg><span>W</span></div></div>
   <span>Gra imprezowa na jeden albo kilka telefonów</span>
-  <a href="/prywatnosc/">Prywatność i zasady</a>
-  <a href="mailto:lojtek2006@gmail.com">Kontakt</a>
+  <a href="/regulamin/">Regulamin</a>
+  <a href="/prywatnosc/">Polityka prywatności</a>
+  <a href="/pomoc/">Pomoc</a>
+  <a href="/#zglos">Zgłoś problem</a>
   <span style="margin-left:auto">© 2026 Bez hamulców</span>
 </div></footer>
 <script>
