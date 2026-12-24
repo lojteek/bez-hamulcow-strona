@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://bez-hamulcow.pl/</loc></url>
-  <url><loc>https://bez-hamulcow.pl/prywatnosc/</loc></url>
-  <url><loc>https://bez-hamulcow.pl/regulamin/</loc></url>
-  <url><loc>https://bez-hamulcow.pl/pomoc/</loc></url>
   <url><loc>https://bez-hamulcow.pl/prawda-czy-wyzwanie/</loc></url>
   <url><loc>https://bez-hamulcow.pl/nigdy-przenigdy/</loc></url>
   <url><loc>https://bez-hamulcow.pl/kto-z-nas/</loc></url>
   <url><loc>https://bez-hamulcow.pl/impostor/</loc></url>
   <url><loc>https://bez-hamulcow.pl/gry-na-sylwestra/</loc></url>
   <url><loc>https://bez-hamulcow.pl/gry-na-domowke/</loc></url>
+  <url><loc>https://bez-hamulcow.pl/zglos/</loc></url>
+  <url><loc>https://bez-hamulcow.pl/pomoc/</loc></url>
+  <url><loc>https://bez-hamulcow.pl/regulamin/</loc></url>
+  <url><loc>https://bez-hamulcow.pl/prywatnosc/</loc></url>
 </urlset>

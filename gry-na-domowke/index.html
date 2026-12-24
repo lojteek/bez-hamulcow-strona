@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gry na domówkę: 10 najlepszych gier imprezowych na telefon — Bez hamulców</title>
+<title>Gry na domówkę: 32 gry imprezowe na telefon — Bez hamulców</title>
 <meta name="description" content="Najlepsze gry na domówkę i imprezę ze znajomymi: Prawda czy wyzwanie, Nigdy przenigdy, Kto z nas, Impostor, Bomba i inne. Zasady i przykłady.">
 <meta name="theme-color" content="#0D0724">
 <link rel="icon" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/Unbounded_800ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website">
-<meta property="og:title" content="Gry na domówkę: 10 najlepszych gier imprezowych na telefon — Bez hamulców">
+<meta property="og:title" content="Gry na domówkę: 32 gry imprezowe na telefon — Bez hamulców">
 <meta property="og:description" content="Najlepsze gry na domówkę i imprezę ze znajomymi: Prawda czy wyzwanie, Nigdy przenigdy, Kto z nas, Impostor, Bomba i inne. Zasady i przykłady.">
 <meta property="og:image" content="https://bez-hamulcow.pl/og.jpg">
 <meta property="og:url" content="https://bez-hamulcow.pl/gry-na-domowke/">
@@ -59,8 +59,12 @@ img{max-width:100%}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* menu u góry */
-.nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:rgba(13,7,36,.55);border-bottom:1px solid rgba(255,255,255,.06)}
-.nav .wrap{display:flex;align-items:center;gap:26px;height:66px}
+.nav{position:fixed;left:0;right:0;top:0;z-index:50;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:rgba(13,7,36,.55);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav .wrap{position:relative;display:flex;align-items:center;justify-content:flex-end;height:66px}
+.nav .logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-decoration:none;display:flex}
+body{padding-top:66px}
+.pulse{animation:ctaPulse 2.2s ease-in-out infinite}
+@keyframes ctaPulse{0%,100%{transform:scale(1);box-shadow:0 0 18px rgba(255,59,200,.35)}50%{transform:scale(1.06);box-shadow:0 0 34px rgba(255,59,200,.75)}}
 .nav .links{display:flex;gap:22px;margin-left:auto;font-weight:700;font-size:15px;color:var(--muted)}
 .nav .links a{text-decoration:none;transition:color .2s}
 .nav .links a:hover{color:#fff}
@@ -130,13 +134,25 @@ section{padding:90px 0}
 .step .i{font-size:40px}
 .step h3{font-family:Unbounded;font-size:20px;margin:14px 0 6px}
 .step p{color:var(--muted)}
-.modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:40px}
+.modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-top:34px}
 .mode{--c:#fff;padding:22px;border-radius:26px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 18%,transparent),rgba(255,255,255,.02));
   border:1px solid color-mix(in srgb,var(--c) 45%,transparent);transition:transform .25s,box-shadow .25s,opacity .8s ease}
 .mode:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 0 40px color-mix(in srgb,var(--c) 40%,transparent)}
 .mode .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;border:1px solid color-mix(in srgb,var(--c) 60%,transparent);background:color-mix(in srgb,var(--c) 14%,transparent)}
 .mode h3{font-family:Unbounded;font-size:18px;margin:14px 0 4px}
 .mode p{color:var(--muted);font-size:15px;line-height:1.5}
+.mode{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:20px}
+.mode .ic{flex:none;width:44px;height:44px;font-size:22px;border-radius:14px}
+.mode h3{font-size:15px;margin:2px 0}
+.mode p{font-size:13.5px;line-height:1.45}
+.tg{display:inline-block;margin-top:8px;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.tg.free{background:rgba(46,242,194,.14);color:#2EF2C2}
+.tg.paid{background:rgba(255,209,102,.16);color:#FFD166}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.legend .tg{margin:0;font-size:12px;padding:6px 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{padding:8px 13px;border-radius:99px;font-size:14px;font-weight:700;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.chip.free{border-color:rgba(46,242,194,.55);background:rgba(46,242,194,.1)}
 .mode .lbl{display:inline-block;margin-top:10px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
 .duo{position:relative;height:560px}
@@ -199,8 +215,28 @@ footer a{color:var(--muted)}
   .stats{grid-template-columns:repeat(2,1fr)}
   .steps,.levels{grid-template-columns:1fr}
   .nav .links{display:none}
-  .nav .wrap{gap:12px}
-  .nav .wm{font-size:16px!important}
+  .nav .wm{font-size:13px!important}
+  .nav .btn.sm{padding:8px 12px;font-size:13px}
+  .modes{grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+  .mode{flex-direction:column;gap:8px;padding:14px}
+  .mode .ic{width:38px;height:38px;font-size:19px;border-radius:12px}
+  .mode h3{font-size:13.5px}
+  .mode p{font-size:12.5px;line-height:1.4}
+  .tg{font-size:10px;padding:3px 8px}
+  .steps{gap:10px;margin-top:24px}
+  .step{padding:16px 18px;display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center}
+  .step .n{font-size:40px;top:6px}
+  .step .i{font-size:28px;grid-row:span 2}
+  .step h3{font-size:16px;margin:0}
+  .step p{font-size:14px;line-height:1.45}
+  .levels{gap:10px;margin-top:24px}
+  .lvl{padding:16px 18px;display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center}
+  .lvl .e{font-size:30px;grid-row:span 2}
+  .lvl h3{font-size:16px;margin:0}
+  .lvl p{font-size:14px;line-height:1.45}
+  .stat{padding:16px!important}
+  .stat b{font-size:28px!important}
+  .stat span{font-size:13px!important;line-height:1.35}
   .store{padding:10px 16px 10px 14px}
   .store span{font-size:16px}
   .duo{height:470px;max-width:440px;margin:0 auto;width:100%}
@@ -211,27 +247,8 @@ footer a{color:var(--muted)}
   .cd b{font-size:28px}
   section{padding:64px 0}
 }
+@media (max-width:380px){.nav .wm{font-size:12px!important}.nav .btn.sm{padding:7px 9px;font-size:12px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
-
-.fbk{padding:70px 0 80px;border-top:1px solid rgba(255,255,255,.07)}
-.fbk form{max-width:680px;margin:26px auto 0;display:grid;gap:14px;text-align:left}
-.fbk .kinds{display:flex;gap:10px;flex-wrap:wrap}
-.fbk .kinds label{flex:1;min-width:150px;display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.14);cursor:pointer;font-weight:700}
-.fbk .kinds input{accent-color:#FF3BC8;width:18px;height:18px}
-.fbk .kinds label:has(input:checked){border-color:#FF3BC8;background:rgba(255,59,200,.12)}
-.fbk textarea,.fbk input[type=text]{width:100%;padding:14px 16px;border-radius:16px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.16);color:#fff;font:500 16px Inter,sans-serif}
-.fbk textarea{min-height:140px;resize:vertical}
-.fbk .lbl{font-weight:700;font-size:14px;color:var(--muted);margin-bottom:-6px}
-.fbk .pics{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.fbk .pic{position:relative;width:90px;height:90px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.2)}
-.fbk .pic img{width:100%;height:100%;object-fit:cover}
-.fbk .pic button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(13,7,36,.85);color:#fff;font-size:14px;cursor:pointer}
-.fbk .add{width:90px;height:90px;border-radius:14px;border:1.5px dashed rgba(255,255,255,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);font-size:12px;font-weight:700;cursor:pointer;text-align:center}
-.fbk .add b{font-size:26px;line-height:1;color:#fff}
-.fbk .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.fbk .note{font-size:13px;color:var(--dim);line-height:1.5}
-.fbk .msg{font-weight:700;min-height:22px}
-.fbk .msg.ok{color:#2EF2C2}.fbk .msg.bad{color:#FF6B7A}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="d7269cdd-73e4-4d85-9b54-56646a62f000"></script>
 <style>.ql{margin:10px 0 0;padding-left:26px}.ql li{margin:7px 0;line-height:1.45}.gl{list-style:none;padding:0;margin:14px 0}.gl li{padding:14px 16px;border:1px solid rgba(255,255,255,.12);border-radius:14px;margin:10px 0;background:rgba(255,255,255,.04)}.gl b{display:block;font-size:17px}.cta{margin:34px 0;padding:24px;border-radius:20px;background:linear-gradient(135deg,rgba(255,59,200,.18),rgba(139,92,255,.18));border:1px solid rgba(255,59,200,.35);text-align:center}.cta h2{margin-top:0}.see a{display:inline-block;margin:4px 8px 4px 0}</style>
@@ -250,7 +267,7 @@ footer a{color:var(--muted)}
 
 </svg></div>
 <header class="nav"><div class="wrap">
-  <a href="/" aria-label="Bez hamulców — strona główna" style="text-decoration:none;display:flex"><div class="wm" style="font-size:19px;color:#FFFFFF"><div class="wm-row"><span style="color:#FF3BC8">BEZ&nbsp;</span><span>HAMULC</span><svg class="wm-o" style="" viewBox="0 0 108 124" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <a class="logo" href="/" aria-label="Bez hamulców — strona główna"><div class="wm" style="font-size:19px;color:#FFFFFF"><div class="wm-row"><span style="color:#FF3BC8">BEZ&nbsp;</span><span>HAMULC</span><svg class="wm-o" style="" viewBox="0 0 108 124" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs><linearGradient id="bhd10" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF3BC8"/><stop offset="1" stop-color="#8B5CFF"/></linearGradient></defs>
 <path d="M44 20 L60 0 L74 0 L56 20 Z" fill="#FFFFFF"/>
 <circle cx="50" cy="74" r="48" fill="url(#bhd10)"/>
@@ -262,13 +279,12 @@ footer a{color:var(--muted)}
 <circle cx="50" cy="74" r="5" fill="#0D0724"/>
 <rect x="82" y="46" width="22" height="56" rx="10" fill="#FFFFFF"/><rect x="88" y="56" width="10" height="36" rx="4" fill="#0D0724" opacity="0.18"/>
 </svg><span>W</span></div></div></a>
-  
-  <a class="btn sm" href="/ios" target="_blank" rel="noopener">Pobierz grę</a>
+  <a class="btn sm pulse" href="/ios" target="_blank" rel="noopener">Pobierz grę</a>
 </div></header>
-<main class="doc"><span class="kick">Bez hamulców · gry imprezowe</span><h1>Gry na domówkę</h1><p class="muted">Wystarczy jeden telefon podawany z rąk do rąk albo kilka telefonów przy jednym stole. Oto gry, które najlepiej rozkręcają domówkę. Wszystkie znajdziesz w aplikacji Bez hamulców.</p><ul class="gl"><li><b>1. Prawda czy wyzwanie</b><span class="muted">Wybierasz prawdę albo wyzwanie. Kto odmówi, dostaje karę.</span> <a href="/prawda-czy-wyzwanie/">Pytania i zasady →</a></li><li><b>2. Nigdy przenigdy</b><span class="muted">Czytamy zdanie. Każdy, kto to kiedyś zrobił, dostaje karę.</span> <a href="/nigdy-przenigdy/">Pytania i zasady →</a></li><li><b>3. Kto z nas?</b><span class="muted">Na „3, 2, 1” wszyscy wskazują palcem. Kto ma najwięcej głosów, dostaje karę.</span> <a href="/kto-z-nas/">Pytania i zasady →</a></li><li><b>4. Impostor</b><span class="muted">Wszyscy widzą to samo hasło, tylko impostor nie. Znajdźcie go po skojarzeniach.</span> <a href="/impostor/">Pytania i zasady →</a></li><li><b>5. Zrób albo kara</b><span class="muted">Zawsze dostajesz wyzwanie. Robisz je za punkty albo losujesz karę.</span></li><li><b>6. Bomba</b><span class="muted">Mów hasło z kategorii i szybko podaj telefon dalej. Kto trzyma go przy wybuchu, przegrywa.</span></li><li><b>7. Szybki strzał</b><span class="muted">Wymień 3 rzeczy w 5 sekund. Kto nie zdąży, dostaje karę.</span></li><li><b>8. Blef</b><span class="muted">Gra po cichu mówi ci: prawda albo kłamstwo. Ekipa zgaduje, czy blefujesz.</span></li><li><b>9. Nie teraz!</b><span class="muted">Macie minutę, żeby razem doliczyć do 15. Dwie osoby naraz? Od nowa.</span></li><li><b>10. Gry na kilka telefonów</b><span class="muted">Każdy gra na swoim telefonie przy jednym stole: Fałszywe pytanie, Głuchy telefon i inne.</span></li></ul><h2>Przykładowe pytania na start</h2><ol class="ql"><li>Kogo ostatnio stalkowałeś/aś w internecie?</li><li>Jaką aplikację otwierasz jako pierwszą po przebudzeniu?</li><li>Komu ostatnio przyznałeś/aś rację, choć bardzo nie chciałeś/aś?</li><li>Jaką grę planszową albo karcianą prawie zawsze wygrywasz?</li><li>Jakie danie zamawiasz zawsze, choć obiecujesz sobie, że spróbujesz czegoś nowego?</li><li>Kto najbardziej przeżywa mecze albo turnieje?</li><li>Kto najlepiej odnajdzie się jako przewodnik po nocnym jedzeniu na mieście?</li><li>Kto w nowym mieszkaniu zacznie uprawiać papryczki na parapecie?</li><li>Kto najlepiej opowiada historie?</li><li>Kto pierwszy zrobi prawo jazdy na ciężarówki dla przygody?</li></ol><div class="cta"><h2>Graj bez kartki i bez wymyślania</h2><p class="muted">Aplikacja Bez hamulców losuje karty, pilnuje kolejki i liczy punkty. 16 000+ kart i 32 gry, w tym poziom 18+.</p><div class="stores">
+<main class="doc"><span class="kick">Bez hamulców · gry imprezowe</span><h1>Gry na domówkę</h1><p class="muted">Wystarczy jeden telefon podawany z rąk do rąk albo kilka telefonów przy jednym stole. Oto wszystkie gry z aplikacji Bez hamulców: większość jest za darmo, a oznaczone 👑 są w Pełnej grze.</p><ul class="gl"><li><b>1. Zagraj we wszystko</b><span class="muted">Gra sama losuje kolejne tryby i rundy. Gracie, aż sami wyjdziecie.</span></li><li><b>2. Prawda czy wyzwanie</b><span class="muted">Wybierasz prawdę albo wyzwanie. Kto odmówi, dostaje karę.</span> <a href="/prawda-czy-wyzwanie/">Pytania i zasady →</a></li><li><b>3. Nigdy przenigdy</b><span class="muted">Czytamy zdanie. Każdy, kto to kiedyś zrobił, dostaje karę.</span> <a href="/nigdy-przenigdy/">Pytania i zasady →</a></li><li><b>4. Kto z nas?</b><span class="muted">Na „3, 2, 1” wszyscy wskazują palcem. Kto ma najwięcej głosów, dostaje karę.</span> <a href="/kto-z-nas/">Pytania i zasady →</a></li><li><b>5. Impostor</b><span class="muted">Wszyscy widzą to samo hasło, tylko impostor nie. Znajdźcie go po skojarzeniach.</span> <a href="/impostor/">Pytania i zasady →</a></li><li><b>6. Zrób albo kara</b><span class="muted">Zawsze dostajesz wyzwanie. Robisz je za punkty albo losujesz karę.</span></li><li><b>7. Pytania</b><span class="muted">Gra losuje osobę i pytanie. Odpowiadasz szczerze albo bierzesz karę.</span></li><li><b>8. Pijemy</b><span class="muted">Karta jest dla wszystkich, każdy sam sprawdza, czy go dotyczy. Łyk z dowolnego napoju.</span></li><li><b>9. Bomba</b><span class="muted">Mów hasło z kategorii i szybko podaj telefon dalej. Kto trzyma go przy wybuchu, przegrywa.</span></li><li><b>10. Szybki strzał</b><span class="muted">Wymień 3 rzeczy w 5 sekund. Kto nie zdąży, dostaje karę.</span></li><li><b>11. Blef</b><span class="muted">Gra po cichu mówi ci: prawda albo kłamstwo. Ekipa zgaduje, czy blefujesz.</span></li><li><b>12. Nie teraz!</b><span class="muted">Macie minutę, żeby razem doliczyć do 15. Dwie osoby naraz? Od nowa.</span></li><li><b>13. Co tu się zmieniło?</b><span class="muted">Jedna osoba się odwraca, ekipa coś zmienia w pokoju. Ma 20 sekund, żeby zgadnąć co.</span></li><li><b>14. Losowanie palcem</b><span class="muted">Wszyscy kładą palec na ekranie, po 3 sekundach gra wybiera jeden.</span></li><li><b>15. Sylwester 👑 Pełna gra</b><span class="muted">Gra prowadzi imprezę do północy: odliczanie, wróżby, postanowienia i tajne misje.</span> <a href="/gry-na-sylwestra/">Pytania i zasady →</a></li><li><b>16. Ekipa: 18 gier na kilka telefonów</b><span class="muted">Każdy gra na swoim telefonie: Impostor, Fałszywe pytanie, Głuchy telefon, Pojedynek, Czyj to telefon?, rysowanie po selfie i inne. Darmowy stół ma 3 gry, pełny stół wszystkie.</span></li><li><b>17. Poziom Bez hamulców 18+ 👑 Pełna gra</b><span class="muted">Najmocniejsze pytania, wyzwania i kary we wszystkich trybach, a do tego kategorie Dla par oraz Alkohol i melanż.</span></li></ul><div class="cta"><h2>Graj bez kartki i bez wymyślania</h2><p class="muted">Aplikacja Bez hamulców losuje karty, pilnuje kolejki i liczy punkty. 16 000+ kart i 32 gry, w tym poziom 18+.</p><div class="stores">
   <a class="store" href="https://apps.apple.com/app/bez-hamulc%C3%B3w-gra-imprezowa/id6850403679" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.72-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.54 2.66-.39 6.6 1.1 8.76.73 1.05 1.6 2.24 2.73 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.29-.88-2.31-3.5zM14.2 6.13c.6-.74 1.01-1.75.9-2.77-.87.04-1.93.58-2.55 1.31-.56.65-1.05 1.69-.92 2.69.97.07 1.96-.49 2.57-1.23z"/></svg><span><small>Pobierz w</small>App Store</span></a>
   <span class="store soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 2.2 13.4 12l-9.8 9.8c-.4-.2-.6-.6-.6-1.1V3.3c0-.5.2-.9.6-1.1z"/><path fill="#FBBC04" d="m16.8 15.4-3.4-3.4 3.4-3.4 3.8 2.2c1 .6 1 1.8 0 2.4z"/><path fill="#4285F4" d="M13.4 12 3.6 2.2c.3-.2.8-.2 1.2 0l12 6.4z"/><path fill="#EA4335" d="m13.4 12 3.4 3.4-12 6.4c-.4.2-.9.2-1.2 0z"/></svg><span><small>Już wkrótce w</small>Google Play</span></span>
-</div></div><h2>Zobacz też</h2><p class="see"><a href="/prawda-czy-wyzwanie/">Prawda czy wyzwanie: pytania i wyzwania</a><a href="/nigdy-przenigdy/">Nigdy przenigdy: zdania do gry</a><a href="/kto-z-nas/">Kto z nas?</a><a href="/impostor/">Impostor: gra w hasła</a><a href="/gry-na-sylwestra/">Gry na Sylwestra</a></p></main>
+</div></div><h2>Zobacz też</h2><p class="see"><a href="/prawda-czy-wyzwanie/">Prawda czy wyzwanie: pytania i wyzwania</a><a href="/nigdy-przenigdy/">Nigdy przenigdy: zdania do gry</a><a href="/kto-z-nas/">Kto z nas? Pytania do gry</a><a href="/impostor/">Impostor: gra w hasła</a><a href="/gry-na-sylwestra/">Gry na Sylwestra</a></p></main>
 
 <footer><div class="wrap">
   <div class="wm" style="font-size:15px;color:#FFFFFF"><div class="wm-row"><span style="color:#FF3BC8">BEZ&nbsp;</span><span>HAMULC</span><svg class="wm-o" style="" viewBox="0 0 108 124" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -283,17 +299,12 @@ footer a{color:var(--muted)}
 <circle cx="50" cy="74" r="5" fill="#0D0724"/>
 <rect x="82" y="46" width="22" height="56" rx="10" fill="#FFFFFF"/><rect x="88" y="56" width="10" height="36" rx="4" fill="#0D0724" opacity="0.18"/>
 </svg><span>W</span></div></div>
-  <span>Gra imprezowa na jeden albo kilka telefonów</span><span class="fgry" style="display:flex;flex-wrap:wrap;gap:10px 18px;width:100%">
-  <a href="/prawda-czy-wyzwanie/">Prawda czy wyzwanie</a>
-  <a href="/nigdy-przenigdy/">Nigdy przenigdy</a>
-  <a href="/kto-z-nas/">Kto z nas?</a>
-  <a href="/impostor/">Impostor</a>
-  <a href="/gry-na-sylwestra/">Gry na Sylwestra</a>
-  <a href="/gry-na-domowke/">Gry na domówkę</a></span>
+  <span>Gra imprezowa na jeden albo kilka telefonów</span>
+  <span class="fgry" style="display:flex;flex-wrap:wrap;gap:10px 18px;width:100%"><a href="/prawda-czy-wyzwanie/">Prawda czy wyzwanie</a><a href="/nigdy-przenigdy/">Nigdy przenigdy</a><a href="/kto-z-nas/">Kto z nas?</a><a href="/impostor/">Impostor</a><a href="/gry-na-sylwestra/">Gry na Sylwestra</a><a href="/gry-na-domowke/">Gry na domówkę</a></span>
   <a href="/regulamin/">Regulamin</a>
   <a href="/prywatnosc/">Polityka prywatności</a>
   <a href="/pomoc/">Pomoc</a>
-  <a href="/#zglos">Zgłoś problem</a>
+  <a href="/zglos/">Zgłoś problem</a>
   <span style="margin-left:auto">© 2026 Bez hamulców</span>
 </div></footer>
 <script>
