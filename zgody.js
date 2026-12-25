@@ -94,7 +94,12 @@
     var b = e.target.closest && e.target.closest('[data-zgody]');
     if (b) { opener = b; open(true); }
   });
-  if (!current()) open(false);
+  // okno dopiero z gotowymi czcionkami (najdłużej 1,2 s), żeby nic nie skakało
+  if (!current()) {
+    var shown = false, show = function () { if (!shown) { shown = true; if (!current()) open(false); } };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(show);
+    setTimeout(show, 1200);
+  }
 
   // ---------- kliknięcia prowadzące do App Store ----------
   // Link otwiera się normalnie i niczego nie czekamy: pomiar nigdy nie blokuje przejścia do App Store.
@@ -112,7 +117,7 @@
     sent = true;
     var z = current();
     if (z && z.r) { try { sessionStorage.setItem('bh_konw', '1'); } catch (err) {} }
-    try { gtag('event', 'conversion', { send_to: ads.id + '/' + ads.label, transport_type: 'beacon' }); } catch (err) {}
+    try { gtag('event', 'conversion', { send_to: ads.id + '/' + ads.label, transport_type: 'beacon' }); if (window.bhTag) window.bhTag(); } catch (err) {}
   }
   document.addEventListener('click', onStore, true);
   document.addEventListener('auxclick', onStore, true);
