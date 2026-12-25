@@ -244,6 +244,18 @@ footer a{color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="d7269cdd-73e4-4d85-9b54-56646a62f000"></script>
+<script>
+if(/[?&]kod=/.test(location.search)&&history.replaceState)(function(){var q=location.search.slice(1).split('&'),k=q.filter(function(x){return /^kod=/.test(x);})[0],r=q.filter(function(x){return !/^kod=/.test(x);}).join('&');history.replaceState(null,'',location.pathname+(r?'?'+r:'')+'#'+k);})();
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
+gtag('set','ads_data_redaction',true);
+(function(){try{var z=JSON.parse(localStorage.getItem('bh_zgody'));if(z&&z.v===1&&Date.now()-z.t<182*864e5){var r=z.r?'granted':'denied';gtag('consent','update',{ad_storage:r,ad_user_data:r,ad_personalization:r,analytics_storage:z.s?'granted':'denied'});}}catch(e){}})();
+window.bhAds={id:'AW-853729258',label:""};
+gtag('js',new Date());
+gtag('config','AW-853729258');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-853729258"></script>
+<script defer src="/zgody.js?v=8d0f5534"></script>
 </head>
 <body>
 <div class="sky" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><svg class="spin" style="" viewBox="2 26 96 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -317,6 +329,7 @@ footer a{color:var(--muted)}
   <a href="/prywatnosc/">Polityka prywatności</a>
   <a href="/pomoc/">Pomoc</a>
   <a href="/zglos/">Zgłoś problem</a>
+  <button type="button" data-zgody style="font:inherit;color:var(--muted);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline">Ustawienia cookies</button>
   <span style="margin-left:auto">© 2026 Bez hamulców</span>
 </div></footer>
 <script>

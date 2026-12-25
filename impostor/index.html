@@ -244,6 +244,18 @@ footer a{color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="d7269cdd-73e4-4d85-9b54-56646a62f000"></script>
+<script>
+if(/[?&]kod=/.test(location.search)&&history.replaceState)(function(){var q=location.search.slice(1).split('&'),k=q.filter(function(x){return /^kod=/.test(x);})[0],r=q.filter(function(x){return !/^kod=/.test(x);}).join('&');history.replaceState(null,'',location.pathname+(r?'?'+r:'')+'#'+k);})();
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
+gtag('set','ads_data_redaction',true);
+(function(){try{var z=JSON.parse(localStorage.getItem('bh_zgody'));if(z&&z.v===1&&Date.now()-z.t<182*864e5){var r=z.r?'granted':'denied';gtag('consent','update',{ad_storage:r,ad_user_data:r,ad_personalization:r,analytics_storage:z.s?'granted':'denied'});}}catch(e){}})();
+window.bhAds={id:'AW-853729258',label:""};
+gtag('js',new Date());
+gtag('config','AW-853729258');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-853729258"></script>
+<script defer src="/zgody.js?v=8d0f5534"></script>
 <style>.ql{margin:10px 0 0;padding-left:26px}.ql li{margin:7px 0;line-height:1.45}.gl{list-style:none;padding:0;margin:14px 0}.gl li{padding:14px 16px;border:1px solid rgba(255,255,255,.12);border-radius:14px;margin:10px 0;background:rgba(255,255,255,.04)}.gl b{display:block;font-size:17px}.cta{margin:34px 0;padding:24px;border-radius:20px;background:linear-gradient(135deg,rgba(255,59,200,.18),rgba(139,92,255,.18));border:1px solid rgba(255,59,200,.35);text-align:center}.cta h2{margin-top:0}.see a{display:inline-block;margin:4px 8px 4px 0}</style>
 </head>
 <body>
@@ -298,6 +310,7 @@ footer a{color:var(--muted)}
   <a href="/prywatnosc/">Polityka prywatności</a>
   <a href="/pomoc/">Pomoc</a>
   <a href="/zglos/">Zgłoś problem</a>
+  <button type="button" data-zgody style="font:inherit;color:var(--muted);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline">Ustawienia cookies</button>
   <span style="margin-left:auto">© 2026 Bez hamulców</span>
 </div></footer>
 <script>
