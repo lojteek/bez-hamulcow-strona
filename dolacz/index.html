@@ -394,6 +394,11 @@ addEventListener('load',function(){setTimeout(bhTag,0);});setTimeout(bhTag,4000)
     + '.zg label{display:flex;gap:12px;align-items:flex-start;padding:12px;margin-top:10px;border-radius:14px;background:rgba(255,255,255,.06);cursor:pointer}'
     + '.zg label b{display:block}.zg label span{color:#CFC6EA;font-size:13px}.zg input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:#FF3BC8}'
     + '@media(max-width:360px),(max-height:620px){.zg{padding:14px;font-size:13px;line-height:1.4}.zg label{padding:8px 10px;margin-top:6px}.zg .bt{margin-top:10px;gap:6px}}'
+    // wąski pasek, dopóki ktoś nie otworzy szczegółów
+    + '.zg.mini{padding:10px 12px;border-radius:16px;font-size:13px;line-height:1.35;max-width:620px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}'
+    + '.zg.mini p{flex:1 1 230px}.zg.mini .bt{display:flex;gap:8px;margin:0;flex:1 1 250px}.zg.mini button{flex:1;min-height:38px;padding:6px 10px;font-size:13px;border-radius:11px}'
+    + '.zg.mini .more{flex:0 1 auto;font-size:12px;min-height:38px}'
+    + '.zg.mini h2,.zg.mini .full,.zg:not(.mini) .short{display:none}'
     + '.zg [hidden]{display:none}';
   function close() {
     if (box) { box.remove(); box = null; }
@@ -406,23 +411,25 @@ addEventListener('load',function(){setTimeout(bhTag,0);});setTimeout(bhTag,4000)
       var st = document.createElement('style'); st.id = 'zg-css'; st.textContent = css; document.head.appendChild(st);
     }
     box = document.createElement('section');
-    box.className = 'zg'; box.tabIndex = -1;
-    box.setAttribute('role', 'dialog'); box.setAttribute('aria-labelledby', 'zg-h');
+    box.className = 'zg mini'; box.tabIndex = -1;
+    box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Pliki cookie i zgody');
     box.innerHTML = '<h2 id="zg-h">Pliki cookie i zgody</h2>'
-      + '<p>Za twoją zgodą Google zapisze na tym urządzeniu pliki cookie, żebyśmy wiedzieli, czy nasze reklamy działają. Bez zgody strona działa tak samo. Wybór zmienisz w stopce: „Ustawienia cookies”. <a href="/prywatnosc/#cookies">Więcej</a></p>'
+      + '<p class="short">Zgoda na cookies Google do pomiaru i dopasowania reklam? <a href="/prywatnosc/#cookies">Więcej</a></p>'
+      + '<p class="full">Za twoją zgodą Google zapisze na tym urządzeniu pliki cookie, żebyśmy wiedzieli, czy nasze reklamy działają. Bez zgody strona działa tak samo. Wybór zmienisz w stopce: „Ustawienia cookies”. <a href="/prywatnosc/#cookies">Więcej</a></p>'
       + '<div id="zg-d" hidden>'
       + '<label><input type="checkbox" checked disabled><div><b>Niezbędne</b><span>Zapamiętanie tego wyboru. Zawsze włączone.</span></div></label>'
       + '<label><input type="checkbox" id="zg-r"><div><b>Reklamy</b><span>Google Ads: pomiar skuteczności reklam i dopasowanie reklam do ciebie.</span></div></label>'
       + '<label><input type="checkbox" id="zg-s"><div><b>Statystyka</b><span>Pliki cookie Google do liczenia odwiedzin.</span></div></label>'
       + '</div>'
       + '<div class="bt"><button type="button" id="zg-no">Odrzuć</button><button type="button" id="zg-yes">Akceptuj</button>'
-      + '<button type="button" class="more" id="zg-more" aria-expanded="false" aria-controls="zg-d">Wybierz szczegóły</button></div>';
+      + '<button type="button" class="more" id="zg-more" aria-expanded="false" aria-controls="zg-d">Szczegóły</button></div>';
     document.body.appendChild(box);
     var $ = function (id) { return document.getElementById(id); };
     $('zg-r').checked = !!z.r; $('zg-s').checked = !!z.s;
     $('zg-no').onclick = function () { save(false, false); };
     $('zg-yes').onclick = function () { save(true, true); };
     function expand() {
+      box.classList.remove('mini');
       $('zg-d').hidden = false;
       $('zg-more').setAttribute('aria-expanded', 'true');
       $('zg-more').textContent = 'Zapisz wybrane';
