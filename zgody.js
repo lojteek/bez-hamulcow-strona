@@ -43,6 +43,33 @@
   }
 
   // ---------- okno zgód ----------
+  var T = {
+    pl: { t: 'Pliki cookie i zgody', s: 'Zgoda na cookies Google do pomiaru i dopasowania reklam?', m: 'Więcej', u: '/prywatnosc/#cookies',
+      f: 'Za twoją zgodą Google zapisze na tym urządzeniu pliki cookie, żebyśmy wiedzieli, czy nasze reklamy działają. Bez zgody strona działa tak samo. Wybór zmienisz w stopce: „Ustawienia cookies”.',
+      n: 'Niezbędne', n2: 'Zapamiętanie tego wyboru. Zawsze włączone.', r: 'Reklamy', r2: 'Google Ads: pomiar skuteczności reklam i dopasowanie reklam do ciebie.', st: 'Statystyka', st2: 'Pliki cookie Google do liczenia odwiedzin.',
+      no: 'Odrzuć', yes: 'Akceptuj', d: 'Szczegóły', z: 'Zapisz wybrane' },
+    en: { t: 'Cookies and consent', s: 'Allow Google cookies to measure and personalise ads?', m: 'More', u: '/en/privacy/#cookies',
+      f: 'With your consent, Google will store cookies on this device so we know whether our ads work. The site works the same without consent. You can change your choice in the footer: “Cookie settings”.',
+      n: 'Necessary', n2: 'Remembers this choice. Always on.', r: 'Ads', r2: 'Google Ads: measuring how well ads work and tailoring ads to you.', st: 'Statistics', st2: 'Google cookies for counting visits.',
+      no: 'Reject', yes: 'Accept', d: 'Details', z: 'Save selection' },
+    de: { t: 'Cookies und Einwilligung', s: 'Google-Cookies zum Messen und Anpassen von Werbung erlauben?', m: 'Mehr', u: '/de/datenschutz/#cookies',
+      f: 'Mit deiner Einwilligung speichert Google Cookies auf diesem Gerät, damit wir wissen, ob unsere Werbung wirkt. Ohne Einwilligung funktioniert die Seite genauso. Ändern kannst du das unten auf der Seite: „Cookie-Einstellungen“.',
+      n: 'Notwendig', n2: 'Merkt sich diese Auswahl. Immer an.', r: 'Werbung', r2: 'Google Ads: misst den Erfolg von Anzeigen und passt Anzeigen an dich an.', st: 'Statistik', st2: 'Google-Cookies zum Zählen der Besuche.',
+      no: 'Ablehnen', yes: 'Akzeptieren', d: 'Details', z: 'Auswahl speichern' },
+    es: { t: 'Cookies y consentimiento', s: '¿Permites cookies de Google para medir y personalizar los anuncios?', m: 'Más', u: '/es/privacidad/#cookies',
+      f: 'Con tu consentimiento, Google guardará cookies en este dispositivo para que sepamos si nuestros anuncios funcionan. Sin él, la web funciona igual. Puedes cambiar tu elección al final de la página: «Ajustes de cookies».',
+      n: 'Necesarias', n2: 'Recordar esta elección. Siempre activadas.', r: 'Publicidad', r2: 'Google Ads: medir la eficacia de los anuncios y adaptarlos a ti.', st: 'Estadísticas', st2: 'Cookies de Google para contar las visitas.',
+      no: 'Rechazar', yes: 'Aceptar', d: 'Detalles', z: 'Guardar selección' },
+    pt: { t: 'Cookies e consentimento', s: 'Permites cookies da Google para medir e personalizar os anúncios?', m: 'Mais', u: '/pt/privacidade/#cookies',
+      f: 'Com o teu consentimento, a Google guarda cookies neste dispositivo para sabermos se os nossos anúncios funcionam. Sem ele, o site funciona da mesma forma. Podes mudar a escolha no fundo da página: «Definições de cookies».',
+      n: 'Necessários', n2: 'Lembrar esta escolha. Sempre ligados.', r: 'Publicidade', r2: 'Google Ads: medir a eficácia dos anúncios e adaptá-los a ti.', st: 'Estatísticas', st2: 'Cookies da Google para contar as visitas.',
+      no: 'Rejeitar', yes: 'Aceitar', d: 'Detalhes', z: 'Guardar seleção' },
+    fr: { t: 'Cookies et consentement', s: 'Autoriser les cookies Google pour mesurer et personnaliser les pubs\u00a0?', m: 'Plus', u: '/fr/confidentialite/#cookies',
+      f: 'Avec ton accord, Google enregistre des cookies sur cet appareil pour que nous sachions si nos annonces fonctionnent. Sans accord, le site marche pareil. Tu peux changer d’avis en bas de page\u00a0: «\u00a0Réglages des cookies\u00a0».',
+      n: 'Nécessaires', n2: 'Mémoriser ce choix. Toujours activés.', r: 'Publicité', r2: 'Google Ads\u00a0: mesurer l’efficacité des annonces et les adapter à toi.', st: 'Statistiques', st2: 'Cookies Google pour compter les visites.',
+      no: 'Refuser', yes: 'Accepter', d: 'Détails', z: 'Enregistrer' },
+  };
+  var L = T[document.documentElement.lang] || T.pl;
   var box = null, opener = null;
   var css = '.zg{position:fixed;left:12px;right:12px;bottom:12px;z-index:100;max-width:560px;margin:0 auto;padding:18px;border-radius:22px;background:#1A1236;border:1px solid rgba(255,255,255,.18);box-shadow:0 16px 60px rgba(0,0,0,.6);color:#fff;font:500 14px/1.5 Inter,system-ui,sans-serif;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto;padding-bottom:max(18px,env(safe-area-inset-bottom))}'
     + '.zg h2{font:800 16px/1.3 Unbounded,system-ui,sans-serif;margin:0 0 6px}.zg p{margin:0;color:#CFC6EA}.zg a{color:#fff}'
@@ -71,17 +98,18 @@
     }
     box = document.createElement('section');
     box.className = 'zg mini'; box.tabIndex = -1;
-    box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Pliki cookie i zgody');
-    box.innerHTML = '<h2 id="zg-h">Pliki cookie i zgody</h2>'
-      + '<p class="short">Zgoda na cookies Google do pomiaru i dopasowania reklam? <a href="/prywatnosc/#cookies">Więcej</a></p>'
-      + '<p class="full">Za twoją zgodą Google zapisze na tym urządzeniu pliki cookie, żebyśmy wiedzieli, czy nasze reklamy działają. Bez zgody strona działa tak samo. Wybór zmienisz w stopce: „Ustawienia cookies”. <a href="/prywatnosc/#cookies">Więcej</a></p>'
+    box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', L.t);
+    var more = ' <a href="' + L.u + '">' + L.m + '</a>';
+    box.innerHTML = '<h2 id="zg-h">' + L.t + '</h2>'
+      + '<p class="short">' + L.s + more + '</p>'
+      + '<p class="full">' + L.f + more + '</p>'
       + '<div id="zg-d" hidden>'
-      + '<label><input type="checkbox" checked disabled><div><b>Niezbędne</b><span>Zapamiętanie tego wyboru. Zawsze włączone.</span></div></label>'
-      + '<label><input type="checkbox" id="zg-r"><div><b>Reklamy</b><span>Google Ads: pomiar skuteczności reklam i dopasowanie reklam do ciebie.</span></div></label>'
-      + '<label><input type="checkbox" id="zg-s"><div><b>Statystyka</b><span>Pliki cookie Google do liczenia odwiedzin.</span></div></label>'
+      + '<label><input type="checkbox" checked disabled><div><b>' + L.n + '</b><span>' + L.n2 + '</span></div></label>'
+      + '<label><input type="checkbox" id="zg-r"><div><b>' + L.r + '</b><span>' + L.r2 + '</span></div></label>'
+      + '<label><input type="checkbox" id="zg-s"><div><b>' + L.st + '</b><span>' + L.st2 + '</span></div></label>'
       + '</div>'
-      + '<div class="bt"><button type="button" id="zg-no">Odrzuć</button><button type="button" id="zg-yes">Akceptuj</button>'
-      + '<button type="button" class="more" id="zg-more" aria-expanded="false" aria-controls="zg-d">Szczegóły</button></div>';
+      + '<div class="bt"><button type="button" id="zg-no">' + L.no + '</button><button type="button" id="zg-yes">' + L.yes + '</button>'
+      + '<button type="button" class="more" id="zg-more" aria-expanded="false" aria-controls="zg-d">' + L.d + '</button></div>';
     document.body.appendChild(box);
     var $ = function (id) { return document.getElementById(id); };
     $('zg-r').checked = !!z.r; $('zg-s').checked = !!z.s;
@@ -91,7 +119,7 @@
       box.classList.remove('mini');
       $('zg-d').hidden = false;
       $('zg-more').setAttribute('aria-expanded', 'true');
-      $('zg-more').textContent = 'Zapisz wybrane';
+      $('zg-more').textContent = L.z;
       $('zg-more').onclick = function () { save($('zg-r').checked, $('zg-s').checked); };
     }
     $('zg-more').onclick = expand;

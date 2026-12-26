@@ -1,5 +1,10 @@
 User-agent: *
 Disallow: /admin/
 Disallow: /dolacz/
+Disallow: /en/join/
+Disallow: /de/beitreten/
+Disallow: /es/unirse/
+Disallow: /pt/entrar/
+Disallow: /fr/rejoindre/
 
 Sitemap: https://bez-hamulcow.pl/sitemap.xml
