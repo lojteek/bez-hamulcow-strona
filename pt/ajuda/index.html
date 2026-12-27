@@ -257,17 +257,7 @@ footer .langs{display:flex;flex-wrap:wrap;gap:0 14px;width:100%}
 <script defer src="https://cloud.umami.is/script.js" data-website-id="d7269cdd-73e4-4d85-9b54-56646a62f000"></script>
 <script>
 if(/[?&]kod=/.test(location.search)&&history.replaceState)(function(){var q=location.search.slice(1).split('&'),k=q.filter(function(x){return /^kod=/.test(x);})[0],r=q.filter(function(x){return !/^kod=/.test(x);}).join('&');history.replaceState(null,'',location.pathname+(r?'?'+r:'')+'#'+k);})();
-window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
-gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
-gtag('set','ads_data_redaction',true);
-(function(){try{var z=JSON.parse(localStorage.getItem('bh_zgody'));if(z&&z.v===1&&Date.now()-z.t<182*864e5){var r=z.r?'granted':'denied';gtag('consent','update',{ad_storage:r,ad_user_data:r,ad_personalization:r,analytics_storage:z.s?'granted':'denied'});}}catch(e){}})();
-window.bhAds={id:'AW-853729258',label:""};
-gtag('js',new Date());
-gtag('config','AW-853729258');
-window.bhTag=function(){if(window.bhTagOn)return;window.bhTagOn=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=AW-853729258';document.head.appendChild(s);};
-addEventListener('load',function(){setTimeout(bhTag,0);});setTimeout(bhTag,4000);
 </script>
-<script defer src="/zgody.js?v=23ca88dc"></script>
 </head>
 <body>
 <div class="sky" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><svg class="spin" style="" viewBox="2 26 96 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -334,8 +324,7 @@ addEventListener('load',function(){setTimeout(bhTag,0);});setTimeout(bhTag,4000)
   <a href="/pt/privacidade/">Política de privacidade</a>
   <a href="/pt/ajuda/">Ajuda</a>
   <a href="/pt/sugestoes/">Comunica um problema</a>
-  <button type="button" data-zgody style="font:inherit;color:var(--muted);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline">Definições de cookies</button>
-  <nav class="langs" aria-label="Język / Language"><a href="/pomoc/" hreflang="pl" lang="pl">Português</a><a href="/en/help/" hreflang="en" lang="en">English</a><a href="/de/hilfe/" hreflang="de" lang="de">Deutsch</a><a href="/es/ayuda/" hreflang="es" lang="es">Español</a><a href="/pt/ajuda/" hreflang="pt" lang="pt">Português</a><a href="/fr/aide/" hreflang="fr" lang="fr">Français</a></nav>
+  <nav class="langs" aria-label="Język / Language"><a href="/pomoc/" hreflang="pl" lang="pl">Polski</a><a href="/en/help/" hreflang="en" lang="en">English</a><a href="/de/hilfe/" hreflang="de" lang="de">Deutsch</a><a href="/es/ayuda/" hreflang="es" lang="es">Español</a><a href="/pt/ajuda/" hreflang="pt" lang="pt">Português</a><a href="/fr/aide/" hreflang="fr" lang="fr">Français</a></nav>
   <span style="margin-left:auto">© 2026 Sem Travões</span>
 </div></footer>
 <script>
@@ -345,6 +334,5 @@ addEventListener('load',function(){setTimeout(bhTag,0);});setTimeout(bhTag,4000)
   }, { threshold: .12 }) : null;
   document.querySelectorAll('.rv').forEach(function (el) { io ? io.observe(el) : el.classList.add('in'); });
 </script>
-
 </body>
 </html>
